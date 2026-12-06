@@ -48,7 +48,7 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 - [x] `[MVP]` `PriceList` soft-delete code suffix and restore handling [SPEC 5.3].
 - [x] `[MVP]` `PriceListItem` and `PriceListItemTier` saving validation, incl. currency-bound adjustments rejected on currency-agnostic lists [SPEC 3, 5.4, 5.5].
 - [x] `[MVP]` `CustomerGroup` default-group exclusivity (transaction) and delete guard counting soft-deleted lists [SPEC 7.2].
-- [ ] `[MVP]` Contracts `Priceable`, `B2BCustomer`, `ResolutionStrategy`; traits `InteractsWithB2BPricing`, `HasB2BPricing` with relations and membership methods [SPEC 4]. (`b2bPrice()` shortcut comes in Phase 2.)
+- [x] `[MVP]` Contracts `Priceable`, `B2BCustomer`, `ResolutionStrategy`; traits `InteractsWithB2BPricing`, `HasB2BPricing` with relations and membership methods [SPEC 4]. (`b2bPrice()` shortcut comes in Phase 2.)
 - [ ] `[v1.0]` `deleted` cleanup listeners in both traits (membership, customer lists, items; force-delete only for `SoftDeletes` hosts) [SPEC 4.1, 4.2].
 
 **MVP accept:** unit tests for every enum method (incl. rounding table), model validation, scopes, soft-delete/restore, default group, delete guard, trait relations. Edge cases 17–20, 25 [SPEC 11] pass.
