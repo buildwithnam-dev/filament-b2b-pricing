@@ -7,6 +7,7 @@ use BuildWithNam\B2BPricing\Enums\PriceListScope;
 use BuildWithNam\B2BPricing\Enums\PriceSource;
 use BuildWithNam\B2BPricing\Enums\QuantityViolation;
 use BuildWithNam\B2BPricing\Enums\RoundingMode;
+use Illuminate\Support\Facades\Lang;
 
 it('ranks price list scopes by specificity', function (): void {
     expect(PriceListScope::Customer->rank())->toBe(3)
@@ -47,23 +48,28 @@ it('applies percent_off adjustments with integer rounding modes', function (int 
     '100 with 13.50% off (86.5) down' => [100, 1350, RoundingMode::Down, 86],
 ]);
 
-it('provides translated labels for every enum in en and vi', function (): void {
-    $enums = [
-        ...PriceListScope::cases(),
-        ...AdjustmentType::cases(),
-        ...PriceSource::cases(),
-        ...RoundingMode::cases(),
-        ...QuantityViolation::cases(),
+it('provides translated labels for every enum in en and vi without fallback', function (): void {
+    $groups = [
+        'price_list_scope' => PriceListScope::cases(),
+        'adjustment_type' => AdjustmentType::cases(),
+        'price_source' => PriceSource::cases(),
+        'rounding_mode' => RoundingMode::cases(),
+        'quantity_violation' => QuantityViolation::cases(),
     ];
 
-    app()->setLocale('en');
-    foreach ($enums as $case) {
-        expect($case->label())->not->toStartWith('b2b-pricing::');
-    }
+    foreach ($groups as $group => $cases) {
+        foreach ($cases as $case) {
+            $key = "b2b-pricing::b2b-pricing.enums.{$group}.{$case->value}";
 
-    app()->setLocale('vi');
-    foreach ($enums as $case) {
-        expect($case->label())->not->toStartWith('b2b-pricing::');
+            expect(Lang::has($key, 'en', false))->toBeTrue()
+                ->and(Lang::has($key, 'vi', false))->toBeTrue();
+
+            app()->setLocale('en');
+            expect($case->label())->not->toStartWith('b2b-pricing::');
+
+            app()->setLocale('vi');
+            expect($case->label())->not->toStartWith('b2b-pricing::');
+        }
     }
 
     app()->setLocale('en');
