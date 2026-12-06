@@ -24,8 +24,8 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 
 - [x] `[MVP]` `composer.json`: name, PSR-4 `BuildWithNam\B2BPricing\` → `src/`, tests namespace, PHP ^8.3, `illuminate/contracts` ^12.0|^13.0, `filament/filament` ^5.0, `spatie/laravel-package-tools`.
 - [x] `[MVP]` Dev deps: testbench, pest (+ laravel, livewire, arch plugins), larastan, pint.
-- [ ] `[MVP]` `config/b2b-pricing.php` with every key from [SPEC 8] (defaults only; behaviour comes in later phases).
-- [ ] `[MVP]` `B2BPricingServiceProvider` via package-tools: config, migrations, translations, commands.
+- [x] `[MVP]` `config/b2b-pricing.php` with every key from [SPEC 8] (defaults only; behaviour comes in later phases).
+- [x] `[MVP]` `B2BPricingServiceProvider` via package-tools: config, migrations, translations, commands.
 - [ ] `[MVP]` `tests/TestCase.php` on Testbench with SQLite in-memory, Filament + Livewire providers registered, a test panel.
 - [ ] `[MVP]` Test fixtures: `tests/Fixtures/Models/Product` (implements `Priceable`, price in `price` int column), `Variant` (second priceable type), `Customer` (implements `B2BCustomer`), with fixture migrations + factories.
 - [x] `[MVP]` `phpstan.neon` (level 8), `pint.json`, `phpunit.xml`.
