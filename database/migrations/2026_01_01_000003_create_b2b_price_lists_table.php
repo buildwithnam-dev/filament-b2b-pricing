@@ -21,7 +21,13 @@ return new class extends Migration
             $table->string('code', 60)->unique();
             $table->string('scope', 20);
             $table->foreignId('customer_group_id')->nullable()->constrained($groupsTable)->nullOnDelete();
-            $table->nullableMorphs('customer');
+
+            match (config('b2b-pricing.morph_key_type', 'int')) {
+                'uuid' => $table->nullableUuidMorphs('customer'),
+                'ulid' => $table->nullableUlidMorphs('customer'),
+                default => $table->nullableNumericMorphs('customer'),
+            };
+
             $table->char('currency', 3)->nullable();
             $table->integer('priority')->default(0);
             $table->timestamp('starts_at')->nullable();

@@ -32,10 +32,18 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamps();
         });
+
+        Schema::create('uuid_customers', function (Blueprint $table): void {
+            $table->uuid('id')->primary();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamps();
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('uuid_customers');
         Schema::dropIfExists('customers');
         Schema::dropIfExists('variants');
         Schema::dropIfExists('products');

@@ -20,6 +20,8 @@ return [
 
     'priceables' => [],
 
+    'morph_key_type' => 'int',
+
     'default_currency' => env('B2B_PRICING_CURRENCY'),
 
     'currencies' => ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'VND'],

@@ -18,7 +18,13 @@ return new class extends Migration
         Schema::create($tableName, function (Blueprint $table) use ($groupsTable): void {
             $table->id();
             $table->foreignId('customer_group_id')->constrained($groupsTable)->cascadeOnDelete();
-            $table->morphs('customer');
+
+            match (config('b2b-pricing.morph_key_type', 'int')) {
+                'uuid' => $table->uuidMorphs('customer'),
+                'ulid' => $table->ulidMorphs('customer'),
+                default => $table->numericMorphs('customer'),
+            };
+
             $table->timestamps();
 
             $table->unique(['customer_type', 'customer_id'], 'b2b_cgm_customer_unique');

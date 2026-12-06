@@ -18,7 +18,13 @@ return new class extends Migration
         Schema::create($tableName, function (Blueprint $table) use ($priceListsTable): void {
             $table->id();
             $table->foreignId('price_list_id')->constrained($priceListsTable)->cascadeOnDelete();
-            $table->morphs('priceable');
+
+            match (config('b2b-pricing.morph_key_type', 'int')) {
+                'uuid' => $table->uuidMorphs('priceable'),
+                'ulid' => $table->ulidMorphs('priceable'),
+                default => $table->numericMorphs('priceable'),
+            };
+
             $table->string('adjustment_type', 20);
             $table->bigInteger('value');
             $table->unsignedInteger('min_qty')->nullable();

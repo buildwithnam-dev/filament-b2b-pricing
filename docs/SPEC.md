@@ -132,6 +132,8 @@ At boot the service provider validates every registered class implements the rig
 
 Polymorphic types should use the host's morph map if one exists. Document that users **should** define `Relation::enforceMorphMap()` so stored types survive class renames.
 
+Set `morph_key_type` (`'int'`, `'uuid'`, or `'ulid'`) in `config/b2b-pricing.php` **before** running migrations so polymorphic columns match your host models' primary key type.
+
 ---
 
 ## 5. Data model
@@ -426,6 +428,7 @@ return [
     ],
     'customers' => [],          // see 4.3
     'priceables' => [],         // see 4.3
+    'morph_key_type' => 'int',  // 'int', 'uuid', or 'ulid' — set before running migrations
     'default_currency' => env('B2B_PRICING_CURRENCY'), // null = currency-agnostic
     'currencies' => ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'VND'],
     'currency_exponents' => [], // overrides, e.g. ['VND' => 0]
