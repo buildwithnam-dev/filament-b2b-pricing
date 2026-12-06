@@ -42,7 +42,7 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 - [x] `[MVP]` Enums `PriceListScope`, `AdjustmentType`, `PriceSource`, `RoundingMode`, `QuantityViolation` with translated `label()`; no Filament interfaces [SPEC 5.6, 2].
 - [x] `[MVP]` `lang/en` + `lang/vi` skeleton with enum labels and model validation messages [SPEC 10].
 - [x] `[MVP]` `AdjustmentType::apply()` with integer-only math (`intdiv` + remainder, no `round()`) and rounding modes [SPEC 3].
-- [ ] `[MVP]` Migrations for all 5 tables with configurable names [SPEC 5].
+- [x] `[MVP]` Migrations for all 5 tables with configurable names [SPEC 5].
 - [ ] `[MVP]` Models + relations + casts; model class resolution through `config('b2b-pricing.models')`.
 - [ ] `[MVP]` `PriceList` saving validation (scope/target, dates, no `null` currency while currency-bound rows exist) [SPEC 3, 5.3]; query scopes `active()`, `validAt($at)`, `forCurrency($c)`, `status` accessor (Active/Scheduled/Expired/Inactive).
 - [ ] `[MVP]` `PriceList` soft-delete code suffix and restore handling [SPEC 5.3].
