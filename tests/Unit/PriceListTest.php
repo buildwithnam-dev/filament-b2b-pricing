@@ -53,6 +53,33 @@ it('rejects invalid scope and target combinations', function (): void {
         'scope' => PriceListScope::All,
         'customer_group_id' => $group->id,
     ]))->toThrow(ValidationException::class);
+
+    expect(fn () => PriceList::create([
+        'name' => 'Missing scope',
+        'code' => 'ERR-5',
+    ]))->toThrow(ValidationException::class);
+
+    expect(fn () => PriceList::create([
+        'name' => 'All with half customer type',
+        'code' => 'ERR-6',
+        'scope' => PriceListScope::All,
+        'customer_type' => $customer->getMorphClass(),
+    ]))->toThrow(ValidationException::class);
+
+    expect(fn () => PriceList::create([
+        'name' => 'Group with half customer id',
+        'code' => 'ERR-7',
+        'scope' => PriceListScope::Group,
+        'customer_group_id' => $group->id,
+        'customer_id' => $customer->id,
+    ]))->toThrow(ValidationException::class);
+
+    expect(fn () => PriceList::create([
+        'name' => 'Customer with half customer type',
+        'code' => 'ERR-8',
+        'scope' => PriceListScope::Customer,
+        'customer_type' => $customer->getMorphClass(),
+    ]))->toThrow(ValidationException::class);
 });
 
 it('rejects ends_at before or equal to starts_at', function (): void {

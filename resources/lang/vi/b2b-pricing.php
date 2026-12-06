@@ -41,6 +41,7 @@ return [
 
     'validation' => [
         'price_list' => [
+            'scope_required' => 'Phải chọn phạm vi bảng giá.',
             'group_required' => 'Phải chọn nhóm khách hàng khi phạm vi là nhóm.',
             'customer_not_allowed' => 'Không được chọn khách hàng khi phạm vi không phải khách hàng.',
             'customer_required' => 'Phải chọn khách hàng khi phạm vi là khách hàng.',

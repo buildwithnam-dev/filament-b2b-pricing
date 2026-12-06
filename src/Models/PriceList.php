@@ -214,13 +214,20 @@ class PriceList extends Model
 
     private function validateScopeTargets(): void
     {
+        if (! isset($this->scope)) {
+            throw ValidationException::withMessages([
+                'scope' => __('b2b-pricing::b2b-pricing.validation.price_list.scope_required'),
+            ]);
+        }
+
         $hasGroup = $this->customer_group_id !== null;
-        $hasCustomer = $this->customer_type !== null && $this->customer_id !== null;
+        $hasAnyCustomer = filled($this->customer_type) || filled($this->customer_id);
+        $hasFullCustomer = filled($this->customer_type) && filled($this->customer_id);
 
         match ($this->scope) {
-            PriceListScope::Group => $this->ensureGroupScope($hasGroup, $hasCustomer),
-            PriceListScope::Customer => $this->ensureCustomerScope($hasGroup, $hasCustomer),
-            PriceListScope::All => $this->ensureAllScope($hasGroup, $hasCustomer),
+            PriceListScope::Group => $this->ensureGroupScope($hasGroup, $hasAnyCustomer),
+            PriceListScope::Customer => $this->ensureCustomerScope($hasGroup, $hasFullCustomer),
+            PriceListScope::All => $this->ensureAllScope($hasGroup, $hasAnyCustomer),
         };
     }
 

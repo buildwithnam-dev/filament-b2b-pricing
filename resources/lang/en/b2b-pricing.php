@@ -41,6 +41,7 @@ return [
 
     'validation' => [
         'price_list' => [
+            'scope_required' => 'A price list scope is required.',
             'group_required' => 'A customer group is required when scope is group.',
             'customer_not_allowed' => 'Customer target must be empty when scope is not customer.',
             'customer_required' => 'A customer is required when scope is customer.',
