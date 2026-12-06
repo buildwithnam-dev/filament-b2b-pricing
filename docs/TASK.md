@@ -39,9 +39,9 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 
 ## Phase 1 — Domain: enums, migrations, models, contracts
 
-- [ ] `[MVP]` Enums `PriceListScope`, `AdjustmentType`, `PriceSource`, `RoundingMode`, `QuantityViolation` with translated `label()`; no Filament interfaces [SPEC 5.6, 2].
-- [ ] `[MVP]` `lang/en` + `lang/vi` skeleton with enum labels and model validation messages [SPEC 10].
-- [ ] `[MVP]` `AdjustmentType::apply()` with integer-only math (`intdiv` + remainder, no `round()`) and rounding modes [SPEC 3].
+- [x] `[MVP]` Enums `PriceListScope`, `AdjustmentType`, `PriceSource`, `RoundingMode`, `QuantityViolation` with translated `label()`; no Filament interfaces [SPEC 5.6, 2].
+- [x] `[MVP]` `lang/en` + `lang/vi` skeleton with enum labels and model validation messages [SPEC 10].
+- [x] `[MVP]` `AdjustmentType::apply()` with integer-only math (`intdiv` + remainder, no `round()`) and rounding modes [SPEC 3].
 - [ ] `[MVP]` Migrations for all 5 tables with configurable names [SPEC 5].
 - [ ] `[MVP]` Models + relations + casts; model class resolution through `config('b2b-pricing.models')`.
 - [ ] `[MVP]` `PriceList` saving validation (scope/target, dates, no `null` currency while currency-bound rows exist) [SPEC 3, 5.3]; query scopes `active()`, `validAt($at)`, `forCurrency($c)`, `status` accessor (Active/Scheduled/Expired/Inactive).
