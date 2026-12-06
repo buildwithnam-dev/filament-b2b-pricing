@@ -1,0 +1,67 @@
+{
+    "name": "buildwithnam/filament-b2b-pricing",
+    "description": "Model-agnostic B2B pricing for Laravel and Filament: customer groups, price lists, quantity tiers, MOQ, and deterministic price resolution.",
+    "keywords": [
+        "laravel",
+        "filament",
+        "b2b",
+        "pricing",
+        "price-list",
+        "tier-pricing",
+        "wholesale"
+    ],
+    "homepage": "https://buildwithnam.dev",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Hoang Nam",
+            "homepage": "https://buildwithnam.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "filament/filament": "^5.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "pestphp/pest-plugin-livewire": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "BuildWithNam\\B2BPricing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BuildWithNam\\B2BPricing\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "lint": "vendor/bin/pint --test",
+        "lint:fix": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BuildWithNam\\B2BPricing\\B2BPricingServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
