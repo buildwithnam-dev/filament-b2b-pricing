@@ -51,6 +51,25 @@ class CustomerGroup extends Model
     }
 
     /**
+     * @param  array<string, mixed>  $options
+     */
+    public function save(array $options = []): bool
+    {
+        if (! $this->is_default) {
+            return parent::save($options);
+        }
+
+        return DB::transaction(function () use ($options): bool {
+            static::query()
+                ->when($this->exists, fn ($query) => $query->whereKeyNot($this->getKey()))
+                ->where('is_default', true)
+                ->update(['is_default' => false]);
+
+            return parent::save($options);
+        });
+    }
+
+    /**
      * @return HasMany<CustomerGroupMember, $this>
      */
     public function members(): HasMany
@@ -72,19 +91,6 @@ class CustomerGroup extends Model
             if (blank($group->slug)) {
                 $group->slug = self::generateUniqueSlug($group);
             }
-        });
-
-        static::saved(function (CustomerGroup $group): void {
-            if (! $group->is_default) {
-                return;
-            }
-
-            DB::transaction(function () use ($group): void {
-                static::query()
-                    ->whereKeyNot($group->getKey())
-                    ->where('is_default', true)
-                    ->update(['is_default' => false]);
-            });
         });
 
         static::deleting(function (CustomerGroup $group): void {
