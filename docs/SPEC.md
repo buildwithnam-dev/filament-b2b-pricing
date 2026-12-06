@@ -470,7 +470,7 @@ Artisan commands:
 
 ## 10. Translations
 
-`lang/en/b2b-pricing.php` and `lang/vi/b2b-pricing.php`. Every label, notification, enum label and validation message goes through `__('b2b-pricing::…')`.
+`resources/lang/en/b2b-pricing.php` and `resources/lang/vi/b2b-pricing.php`. Every label, notification, enum label and validation message goes through `__('b2b-pricing::…')`.
 
 ---
 
