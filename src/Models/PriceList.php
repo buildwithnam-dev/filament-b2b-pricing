@@ -187,19 +187,19 @@ class PriceList extends Model
                 return;
             }
 
-            $maxBaseLength = max(0, 60 - strlen($suffix));
-            $list->code = substr($list->code, 0, $maxBaseLength).$suffix;
+            $maxBaseLength = max(0, 60 - mb_strlen($suffix, 'UTF-8'));
+            $list->code = mb_substr($list->code, 0, $maxBaseLength, 'UTF-8').$suffix;
             $list->saveQuietly();
         });
 
         static::restoring(function (PriceList $list): void {
             $suffix = "__deleted_{$list->getKey()}";
 
-            if (! str_ends_with($list->code, $suffix) || strlen($list->code) === 60) {
+            if (! str_ends_with($list->code, $suffix) || mb_strlen($list->code, 'UTF-8') === 60) {
                 return;
             }
 
-            $originalCode = substr($list->code, 0, -strlen($suffix));
+            $originalCode = mb_substr($list->code, 0, -mb_strlen($suffix, 'UTF-8'), 'UTF-8');
 
             $isTaken = static::withTrashed()
                 ->where('code', $originalCode)

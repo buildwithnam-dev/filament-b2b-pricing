@@ -149,6 +149,22 @@ it('frees code on soft delete and restores suffix only when safe', function (): 
     expect($list->fresh()->code)->toBe('PROMO-2027');
 });
 
+it('truncates long multibyte codes safely using mb_strlen and mb_substr', function (): void {
+    $multibyteCode = str_repeat('Đ', 55);
+    $list = PriceList::create(['name' => 'Multibyte', 'code' => $multibyteCode, 'scope' => PriceListScope::All]);
+
+    $list->delete();
+    $deletedCode = $list->fresh()->code;
+
+    expect(mb_check_encoding($deletedCode, 'UTF-8'))->toBeTrue()
+        ->and(mb_strlen($deletedCode, 'UTF-8'))->toBe(60)
+        ->and($deletedCode)->toEndWith("__deleted_{$list->id}");
+
+    $list->restore();
+
+    expect($list->fresh()->code)->toBe($deletedCode);
+});
+
 it('truncates long codes on soft delete to fit 60 characters and keeps suffix on restore', function (): void {
     $longCode = str_repeat('A', 58);
     $list = PriceList::create(['name' => 'Long', 'code' => $longCode, 'scope' => PriceListScope::All]);
