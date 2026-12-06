@@ -7,10 +7,14 @@ use BuildWithNam\B2BPricing\Models\CustomerGroup;
 use BuildWithNam\B2BPricing\Models\PriceList;
 use Illuminate\Validation\ValidationException;
 
-it('auto-generates slug from name when empty', function (): void {
-    $group = CustomerGroup::create(['name' => 'VIP Wholesale']);
+it('auto-generates unique slugs when multiple groups share the same name', function (): void {
+    $first = CustomerGroup::create(['name' => 'Wholesale']);
+    $second = CustomerGroup::create(['name' => 'Wholesale']);
+    $third = CustomerGroup::create(['name' => 'Wholesale']);
 
-    expect($group->slug)->toBe('vip-wholesale');
+    expect($first->slug)->toBe('wholesale')
+        ->and($second->slug)->toBe('wholesale-2')
+        ->and($third->slug)->toBe('wholesale-3');
 });
 
 it('un-sets the previous default group when a new default is saved', function (): void {

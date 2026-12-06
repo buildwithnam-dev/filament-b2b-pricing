@@ -70,7 +70,7 @@ class CustomerGroup extends Model
     {
         static::saving(function (CustomerGroup $group): void {
             if (blank($group->slug)) {
-                $group->slug = Str::slug($group->name);
+                $group->slug = self::generateUniqueSlug($group);
             }
         });
 
@@ -94,5 +94,24 @@ class CustomerGroup extends Model
                 ]);
             }
         });
+    }
+
+    private static function generateUniqueSlug(self $group): string
+    {
+        $base = Str::slug($group->name);
+        $base = $base !== '' ? substr($base, 0, 120) : 'group';
+        $candidate = $base;
+        $counter = 2;
+
+        while (static::query()
+            ->when($group->exists, fn ($query) => $query->whereKeyNot($group->getKey()))
+            ->where('slug', $candidate)
+            ->exists()) {
+            $suffix = "-{$counter}";
+            $candidate = substr($base, 0, 120 - strlen($suffix)).$suffix;
+            $counter++;
+        }
+
+        return $candidate;
     }
 }
