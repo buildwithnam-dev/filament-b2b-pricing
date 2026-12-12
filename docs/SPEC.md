@@ -330,7 +330,7 @@ final readonly class PriceResult
   - candidate list headers: 1
   - items: 1 per distinct priceable type (`whereIn` on that type's keys)
   - tiers: 1
-    The test asserts the exact count for 1 vs 50 rows with two priceable types, and that the count is identical for both.
+    The test asserts the exact count for 2 vs 50 rows across two priceable types, and that the count is identical for both.
 - Calls to the host's `getB2BBasePrice()` are outside the package's control; the README must warn that a base price read from a relation can itself cause N+1 and should be eager loaded by the host.
 - Per-instance memo of customer group within a builder.
 - Optional cache (`config('b2b-pricing.cache.enabled')`, default `false`). Version-key approach (no cache tags required, so it works on the file/database drivers).
@@ -489,7 +489,7 @@ Artisan commands:
 11. Rounding modes on odd values (e.g. base 999, 15% off).
 12. MOQ only; step only; MOQ + step; `nextValidQuantity()` correct for each.
 13. qty < 1 throws.
-14. `many()` query count is constant for 1 vs 50 products, mixed priceable types.
+14. `many()` query count is constant for 2 vs 50 rows across two priceable types.
 15. Priceable with base price 0.
 16. Cache enabled: editing a tier invalidates cached result.
 17. Model validation: wrong scope/target combos rejected; ends_at before starts_at rejected.
