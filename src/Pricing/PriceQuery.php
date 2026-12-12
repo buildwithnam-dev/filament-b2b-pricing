@@ -24,6 +24,8 @@ final class PriceQuery
 
     private ?string $currency = null;
 
+    private bool $currencySet = false;
+
     private CustomerGroupMemo $groupMemo;
 
     public function __construct(
@@ -72,7 +74,8 @@ final class PriceQuery
     public function currency(?string $currency): self
     {
         $clone = clone $this;
-        $clone->currency = $currency !== null ? strtoupper($currency) : null;
+        $clone->currency = $currency !== null && $currency !== '' ? strtoupper($currency) : null;
+        $clone->currencySet = true;
 
         return $clone;
     }
@@ -93,6 +96,7 @@ final class PriceQuery
             currency: $this->currency,
             resolvedGroup: $group,
             groupResolved: true,
+            currencySet: $this->currencySet,
         );
     }
 
@@ -111,6 +115,7 @@ final class PriceQuery
             currency: $this->currency,
             resolvedGroup: $group,
             groupResolved: true,
+            currencySet: $this->currencySet,
         );
     }
 

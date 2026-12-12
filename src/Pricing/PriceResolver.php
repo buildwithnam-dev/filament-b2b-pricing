@@ -68,6 +68,7 @@ final class PriceResolver
         ?string $currency = null,
         ?CustomerGroup $resolvedGroup = null,
         bool $groupResolved = false,
+        bool $currencySet = false,
     ): PriceResult {
         $results = $this->resolveMany(
             [[$priceable, $qty]],
@@ -76,6 +77,7 @@ final class PriceResolver
             $currency,
             $resolvedGroup,
             $groupResolved,
+            $currencySet,
         );
 
         /** @var PriceResult $first */
@@ -95,6 +97,7 @@ final class PriceResolver
         ?string $currency = null,
         ?CustomerGroup $resolvedGroup = null,
         bool $groupResolved = false,
+        bool $currencySet = false,
     ): Collection {
         $rows = [];
         $priceables = [];
@@ -115,7 +118,7 @@ final class PriceResolver
         }
 
         $effectiveAt = $at ?? now();
-        $effectiveCurrency = $this->normalizeCurrency($currency);
+        $effectiveCurrency = $this->normalizeCurrency($currency, $currencySet);
         $rounding = $this->roundingMode();
         $group = $groupResolved ? $resolvedGroup : $this->loader->resolveCustomerGroup($customer);
 
@@ -263,14 +266,14 @@ final class PriceResolver
         };
     }
 
-    private function normalizeCurrency(?string $currency): ?string
+    private function normalizeCurrency(?string $currency, bool $currencySet): ?string
     {
-        if ($currency === null) {
+        if (! $currencySet && $currency === null) {
             $default = config('b2b-pricing.default_currency');
             $currency = is_string($default) && $default !== '' ? $default : null;
         }
 
-        return $currency !== null ? strtoupper($currency) : null;
+        return $currency !== null && $currency !== '' ? strtoupper($currency) : null;
     }
 
     private function roundingMode(): RoundingMode

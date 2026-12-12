@@ -321,9 +321,21 @@ it('matches currency-agnostic lists for any currency and prefers currency-specif
         ->and($gbpResult->currency)->toBe('GBP')
         ->and($gbpResult->priceList?->id)->toBe($gbpList->id);
 
-    // Edge case 21: null currency only matches agnostic lists
+    // Edge case 21: null currency only matches agnostic lists even when default_currency is configured
+    config()->set('b2b-pricing.default_currency', 'GBP');
+
+    $defaultedResult = B2BPrice::product($product)->get();
+    expect($defaultedResult->unitPrice)->toBe(750)
+        ->and($defaultedResult->currency)->toBe('GBP')
+        ->and($defaultedResult->priceList?->id)->toBe($gbpList->id);
+
+    $shortcutDefaulted = $product->b2bPrice(currency: null);
+    expect($shortcutDefaulted->unitPrice)->toBe(750)
+        ->and($shortcutDefaulted->currency)->toBe('GBP');
+
     $nullResult = B2BPrice::product($product)->currency(null)->get();
     expect($nullResult->unitPrice)->toBe(900)
+        ->and($nullResult->currency)->toBeNull()
         ->and($nullResult->priceList?->id)->toBe($agnostic->id);
 });
 
