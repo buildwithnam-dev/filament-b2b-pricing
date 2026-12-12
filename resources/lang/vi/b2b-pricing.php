@@ -64,4 +64,20 @@ return [
             'has_price_lists' => 'Không thể xóa nhóm khách hàng đang có bảng giá.',
         ],
     ],
+
+    'explain' => [
+        'none' => 'Không có',
+        'base_price' => 'Giá gốc: :price (:label)',
+        'customer_group' => 'Nhóm khách hàng: :group',
+        'candidate_lists' => 'Bảng giá ứng viên: :lists',
+        'strategy' => 'Chiến lược: :strategy → :winner',
+        'tier' => 'Bậc số lượng: SL ≥ :min_qty → :adjustment',
+        'item_adjustment' => 'Điều chỉnh: :adjustment',
+        'unit_price' => 'Đơn giá: :unit × :qty = :total',
+        'quantity_rules_ok' => 'Quy tắc số lượng: Tối thiểu :min_qty, bước :step → Hợp lệ',
+        'quantity_rules_violation' => 'Quy tắc số lượng: Tối thiểu :min_qty, bước :step → :violations (hợp lệ tiếp theo: :next_valid)',
+        'adjustment_fixed' => 'Giá cố định :amount',
+        'adjustment_percent_off' => 'Giảm :percent',
+        'adjustment_amount_off' => 'Giảm :amount',
+    ],
 ];

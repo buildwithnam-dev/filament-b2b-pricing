@@ -40,23 +40,6 @@ enum AdjustmentType: string
             return 0;
         }
 
-        $numerator = $base * (10000 - $basisPoints);
-        $quotient = intdiv($numerator, 10000);
-        $remainder = $numerator % 10000;
-
-        if ($remainder === 0) {
-            return $quotient;
-        }
-
-        return match ($mode) {
-            RoundingMode::Down => $quotient,
-            RoundingMode::Up => $quotient + 1,
-            RoundingMode::HalfUp => $remainder >= 5000 ? $quotient + 1 : $quotient,
-            RoundingMode::HalfEven => match (true) {
-                $remainder > 5000 => $quotient + 1,
-                $remainder < 5000 => $quotient,
-                default => ($quotient % 2 !== 0) ? $quotient + 1 : $quotient,
-            },
-        };
+        return $mode->divideAndRound($base * (10000 - $basisPoints), 10000);
     }
 }

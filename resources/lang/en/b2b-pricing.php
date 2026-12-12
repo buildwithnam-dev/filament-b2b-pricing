@@ -64,4 +64,20 @@ return [
             'has_price_lists' => 'Cannot delete a customer group that has price lists.',
         ],
     ],
+
+    'explain' => [
+        'none' => 'None',
+        'base_price' => 'Base price: :price (:label)',
+        'customer_group' => 'Customer group: :group',
+        'candidate_lists' => 'Candidate lists: :lists',
+        'strategy' => 'Strategy: :strategy → :winner',
+        'tier' => 'Tier: qty ≥ :min_qty → :adjustment',
+        'item_adjustment' => 'Adjustment: :adjustment',
+        'unit_price' => 'Unit price: :unit × :qty = :total',
+        'quantity_rules_ok' => 'Quantity rules: MOQ :min_qty, step :step → OK',
+        'quantity_rules_violation' => 'Quantity rules: MOQ :min_qty, step :step → :violations (next valid: :next_valid)',
+        'adjustment_fixed' => 'Fixed :amount',
+        'adjustment_percent_off' => ':percent off',
+        'adjustment_amount_off' => ':amount off',
+    ],
 ];
