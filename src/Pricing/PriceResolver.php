@@ -204,8 +204,9 @@ final class PriceResolver
 
         $unitPrice = max(0, $adjustmentType->apply($base, $adjustmentValue, $rounding));
 
-        $minQty = max(1, $item->min_qty ?? 1);
         $qtyStep = max(1, $item->qty_step ?? 1);
+        // When MOQ is omitted on a step-only item, steps start from qty_step (e.g. step 5 => 5, 10, 15).
+        $minQty = max(1, $item->min_qty ?? $qtyStep);
 
         return new PriceResult(
             basePrice: $base,

@@ -283,9 +283,9 @@ Input: `customer` (nullable), `priceable`, `qty` (int ≥ 1, else `InvalidArgume
 5. Within the winning item, pick the tier with the **largest `min_qty` ≤ qty**. If none, use the item's own adjustment.
 6. `unit = max(0, adjustment.apply(base, value, rounding))`.
 7. No candidate → `unit = base`, `source = Base`.
-8. Quantity rules from the winning item (`min_qty`, `qty_step`). Violations are **reported, not thrown**:
+8. Quantity rules from the winning item (`min_qty`, `qty_step`). When `min_qty` is `null` and `qty_step` is set, the effective `min_qty` defaults to `qty_step` (step 5 ⇒ 5, 10, 15 valid); when both are `null`, both default to 1. Violations are **reported, not thrown**:
    - `qty < min_qty` → `QuantityViolation::BelowMinimum`
-   - `(qty - min_qty) % qty_step !== 0` → `QuantityViolation::InvalidStep` (steps count from min_qty: MOQ 12 step 12 ⇒ 12, 24, 36 valid)
+   - `(qty - min_qty) % qty_step !== 0` → `QuantityViolation::InvalidStep` (steps count from effective `min_qty`: MOQ 12 step 12 ⇒ 12, 24, 36 valid)
 9. Return `PriceResult`.
 
 ### 6.3 `PriceResult` (readonly DTO)
