@@ -22,6 +22,15 @@ arch('domain namespaces do not depend on Filament')
         'BuildWithNam\B2BPricing\Enums',
         'BuildWithNam\B2BPricing\Contracts',
         'BuildWithNam\B2BPricing\Concerns',
+        'BuildWithNam\B2BPricing\Exceptions',
         'BuildWithNam\B2BPricing\Support',
     ])
     ->not->toUse('Filament');
+
+arch('pricing DTOs are final readonly')
+    ->expect([
+        'BuildWithNam\B2BPricing\Pricing\PriceResult',
+        'BuildWithNam\B2BPricing\Pricing\LoadedCandidates',
+    ])
+    ->toBeFinal()
+    ->toBeReadonly();

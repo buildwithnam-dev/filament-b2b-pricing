@@ -58,15 +58,15 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 
 ## Phase 2 — Price resolver (core — spend the most care here)
 
-- [ ] `[MVP]` `Pricing\PriceResult` readonly DTO with all methods [SPEC 6.3].
-- [ ] `[MVP]` `Pricing\CandidateLoader` — loads candidate lists + items + tiers for one or many priceables in a fixed number of queries [SPEC 6.4].
-- [ ] `[MVP]` `Pricing\Strategies\SpecificityStrategy` (incl. currency-specific over agnostic) [SPEC 6.2 step 4].
-- [ ] `[MVP]` `Pricing\PriceResolver` (algorithm) + immutable `Pricing\PriceQuery` builder (`for/product/qty/at/currency/get/many`) [SPEC 6.1–6.2].
-- [ ] `[MVP]` `Facades\B2BPrice`; container binding; strategy resolution from config for the `specificity` alias.
-- [ ] `[MVP]` `InteractsWithB2BPricing::b2bPrice()` shortcut [SPEC 4.1].
-- [ ] `[MVP]` Quantity rule checks + `nextValidQuantity()` [SPEC 6.2 step 8].
-- [ ] `[MVP]` `Support\MoneyFormatter` + currency exponent map [SPEC 6.5].
-- [ ] `[MVP]` `explain()` lines [SPEC 6.5].
+- [x] `[MVP]` `Pricing\PriceResult` readonly DTO with all methods [SPEC 6.3].
+- [x] `[MVP]` `Pricing\CandidateLoader` — loads candidate lists + items + tiers for one or many priceables in a fixed number of queries [SPEC 6.4].
+- [x] `[MVP]` `Pricing\Strategies\SpecificityStrategy` (incl. currency-specific over agnostic) [SPEC 6.2 step 4].
+- [x] `[MVP]` `Pricing\PriceResolver` (algorithm) + immutable `Pricing\PriceQuery` builder (`for/product/qty/at/currency/get/many`) [SPEC 6.1–6.2].
+- [x] `[MVP]` `Facades\B2BPrice`; container binding; strategy resolution from config for the `specificity` alias.
+- [x] `[MVP]` `InteractsWithB2BPricing::b2bPrice()` shortcut [SPEC 4.1].
+- [x] `[MVP]` Quantity rule checks + `nextValidQuantity()` [SPEC 6.2 step 8].
+- [x] `[MVP]` `Support\MoneyFormatter` + currency exponent map [SPEC 6.5].
+- [x] `[MVP]` `explain()` lines [SPEC 6.5].
 - [ ] `[v1.0]` `Pricing\Strategies\LowestPriceStrategy` (orderable candidates first) [SPEC 6.2 step 4].
 - [ ] `[v1.0]` Strategy resolution for the `lowest_price` alias and custom class-strings [SPEC 8].
 
