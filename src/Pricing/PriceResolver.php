@@ -164,10 +164,14 @@ final class PriceResolver
         /** @var int|string $key */
         $key = $priceable->getKey();
 
-        $candidates = $loaded->listsForPriceable($morphClass, $key);
-        $winningList = $this->strategy->select($candidates, $base, $qty, $rounding);
+        $candidates = $loaded->candidatesForPriceable($morphClass, $key);
+        $candidateLists = array_map(
+            static fn (Candidate $candidate): PriceList => $candidate->priceList,
+            $candidates,
+        );
+        $winner = $this->strategy->select($candidates, $base, $qty, $rounding);
 
-        if ($winningList === null) {
+        if ($winner === null) {
             $unitPrice = max(0, $base);
 
             return new PriceResult(
@@ -185,14 +189,14 @@ final class PriceResolver
                 violations: [],
                 priceableLabel: $priceable->getB2BLabel(),
                 customerGroup: $group,
-                candidateLists: $candidates,
+                candidateLists: $candidateLists,
                 strategyName: $this->strategy->name(),
                 rounding: $rounding,
             );
         }
 
-        /** @var PriceListItem $item */
-        $item = $loaded->itemFor($winningList->id, $morphClass, $key);
+        $winningList = $winner->priceList;
+        $item = $winner->item;
         $tier = $this->selectTier($item, $qty);
 
         $adjustmentType = $tier !== null ? $tier->adjustment_type : $item->adjustment_type;
@@ -218,7 +222,7 @@ final class PriceResolver
             violations: $this->detectViolations($qty, $minQty, $qtyStep),
             priceableLabel: $priceable->getB2BLabel(),
             customerGroup: $group,
-            candidateLists: $candidates,
+            candidateLists: $candidateLists,
             strategyName: $this->strategy->name(),
             rounding: $rounding,
         );

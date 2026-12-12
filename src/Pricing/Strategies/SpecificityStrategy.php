@@ -6,7 +6,7 @@ namespace BuildWithNam\B2BPricing\Pricing\Strategies;
 
 use BuildWithNam\B2BPricing\Contracts\ResolutionStrategy;
 use BuildWithNam\B2BPricing\Enums\RoundingMode;
-use BuildWithNam\B2BPricing\Models\PriceList;
+use BuildWithNam\B2BPricing\Pricing\Candidate;
 
 final class SpecificityStrategy implements ResolutionStrategy
 {
@@ -16,35 +16,35 @@ final class SpecificityStrategy implements ResolutionStrategy
     }
 
     /**
-     * @param  list<PriceList>  $candidates
+     * @param  list<Candidate>  $candidates
      */
     public function select(
         array $candidates,
         int $basePrice,
         int $quantity,
         RoundingMode $rounding,
-    ): ?PriceList {
+    ): ?Candidate {
         if ($candidates === []) {
             return null;
         }
 
-        usort($candidates, static function (PriceList $a, PriceList $b): int {
-            $scopeCompare = $b->scope->rank() <=> $a->scope->rank();
+        usort($candidates, static function (Candidate $a, Candidate $b): int {
+            $scopeCompare = $b->priceList->scope->rank() <=> $a->priceList->scope->rank();
             if ($scopeCompare !== 0) {
                 return $scopeCompare;
             }
 
-            $currencyCompare = ($b->currency !== null ? 1 : 0) <=> ($a->currency !== null ? 1 : 0);
+            $currencyCompare = ($b->priceList->currency !== null ? 1 : 0) <=> ($a->priceList->currency !== null ? 1 : 0);
             if ($currencyCompare !== 0) {
                 return $currencyCompare;
             }
 
-            $priorityCompare = $b->priority <=> $a->priority;
+            $priorityCompare = $b->priceList->priority <=> $a->priceList->priority;
             if ($priorityCompare !== 0) {
                 return $priorityCompare;
             }
 
-            return $b->id <=> $a->id;
+            return $b->priceList->id <=> $a->priceList->id;
         });
 
         return $candidates[0];

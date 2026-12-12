@@ -279,7 +279,7 @@ Input: `customer` (nullable), `priceable`, `qty` (int ≥ 1, else `InvalidArgume
 4. Choose the winning list using the configured **strategy** (`config('b2b-pricing.strategy')`):
    - `specificity` (default): order by `scope.rank()` desc, then currency-specific before currency-agnostic (a `GBP` list beats a `null` list of the same scope), then `priority` desc, then `id` desc. First wins.
    - `lowest_price`: compute the final unit price for every candidate (steps 5–6) and the quantity violations for every candidate (step 8). Candidates with **no** violations are preferred; among those, the lowest unit price wins. Only if every candidate has violations is the lowest price picked from all of them. Ties are broken by the `specificity` order.
-     Strategies implement `Contracts\ResolutionStrategy` and can be swapped by binding a custom class.
+     Strategies implement `Contracts\ResolutionStrategy` (`select(list<Candidate> $candidates, int $basePrice, int $quantity, RoundingMode $rounding): ?Candidate`, where each `Pricing\Candidate` pairs a `PriceList` with its matching `PriceListItem` and loaded `tiers`) and can be swapped by binding a custom class.
 5. Within the winning item, pick the tier with the **largest `min_qty` ≤ qty**. If none, use the item's own adjustment.
 6. `unit = max(0, adjustment.apply(base, value, rounding))`.
 7. No candidate → `unit = base`, `source = Base`.

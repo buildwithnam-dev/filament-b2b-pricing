@@ -19,24 +19,19 @@ final readonly class LoadedCandidates
     ) {}
 
     /**
-     * @return list<PriceList>
+     * @return list<Candidate>
      */
-    public function listsForPriceable(string $morphClass, int|string $key): array
+    public function candidatesForPriceable(string $morphClass, int|string $key): array
     {
         $items = $this->itemsByPriceableKey["{$morphClass}|{$key}"] ?? [];
-        $lists = [];
+        $candidates = [];
 
         foreach ($items as $listId => $item) {
             if (isset($this->listsById[$listId])) {
-                $lists[] = $this->listsById[$listId];
+                $candidates[] = new Candidate($this->listsById[$listId], $item);
             }
         }
 
-        return $lists;
-    }
-
-    public function itemFor(int $listId, string $morphClass, int|string $key): ?PriceListItem
-    {
-        return $this->itemsByPriceableKey["{$morphClass}|{$key}"][$listId] ?? null;
+        return $candidates;
     }
 }

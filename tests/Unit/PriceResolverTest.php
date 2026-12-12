@@ -13,6 +13,8 @@ use BuildWithNam\B2BPricing\Models\CustomerGroup;
 use BuildWithNam\B2BPricing\Models\PriceList;
 use BuildWithNam\B2BPricing\Models\PriceListItem;
 use BuildWithNam\B2BPricing\Models\PriceListItemTier;
+use BuildWithNam\B2BPricing\Pricing\Candidate;
+use BuildWithNam\B2BPricing\Pricing\Strategies\SpecificityStrategy;
 use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Customer;
 use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Product;
 use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Variant;
@@ -751,4 +753,34 @@ it('keeps PriceQuery immutable, memoizes customer group, and supports b2bPrice()
             'source' => 'group',
             'orderable' => true,
         ]);
+});
+
+it('passes Candidate DTOs with priceList, item, and loaded tiers to ResolutionStrategy::select()', function (): void {
+    $product = Product::factory()->create(['price' => 1000]);
+    $list = PriceList::create([
+        'name' => 'Global',
+        'code' => 'GLOBAL',
+        'scope' => PriceListScope::All,
+    ]);
+    $item = PriceListItem::create([
+        'price_list_id' => $list->id,
+        'priceable_type' => $product->getMorphClass(),
+        'priceable_id' => $product->id,
+        'adjustment_type' => AdjustmentType::PercentOff,
+        'value' => 1000,
+    ]);
+    PriceListItemTier::create([
+        'price_list_item_id' => $item->id,
+        'min_qty' => 10,
+        'adjustment_type' => AdjustmentType::PercentOff,
+        'value' => 2000,
+    ]);
+
+    $candidate = new Candidate($list, $item->load('tiers'));
+    $selected = (new SpecificityStrategy)->select([$candidate], 1000, 10, RoundingMode::HalfUp);
+
+    expect($selected)->toBeInstanceOf(Candidate::class)
+        ->and($selected?->priceList->id)->toBe($list->id)
+        ->and($selected?->item->id)->toBe($item->id)
+        ->and($selected?->item->relationLoaded('tiers'))->toBeTrue();
 });

@@ -29,6 +29,7 @@ arch('domain namespaces do not depend on Filament')
 
 arch('pricing DTOs are final readonly')
     ->expect([
+        'BuildWithNam\B2BPricing\Pricing\Candidate',
         'BuildWithNam\B2BPricing\Pricing\PriceResult',
         'BuildWithNam\B2BPricing\Pricing\LoadedCandidates',
     ])
