@@ -69,6 +69,7 @@ final class MoneyFormatter
             $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, $exponent);
 
             $scale = 10 ** $exponent;
+            // Display-only conversion for intl NumberFormatter; never used in pricing math.
             $formatted = $formatter->formatCurrency($amount / $scale, $normalized);
 
             if (is_string($formatted)) {
