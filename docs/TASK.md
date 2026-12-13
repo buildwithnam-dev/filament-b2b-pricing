@@ -118,7 +118,7 @@ Before writing: read `vendor/filament/filament` source for v5 class names/signat
 
 ## Phase 6 — Docs, demo & release
 
-- [ ] `[MVP]` Testbench workbench under `workbench/` with a seeder that tells a story: 3 groups (Retail default, Wholesale, VIP), ~20 products in two priceable types, lists for every scope incl. tiers, MOQ/step, a scheduled and an expired list, at least one GBP and one VND list.
+- [x] `[MVP]` Testbench workbench under `workbench/` with a seeder that tells a story: 3 groups (Retail default, Wholesale, VIP), ~20 products in two priceable types, lists for every scope incl. tiers, MOQ/step, a scheduled and an expired list, at least one GBP and one VND list.
 - [ ] `[MVP]` Screenshots/GIF actually captured from the workbench (list page, price list edit with tiers, preview modal with `explain()`, customer group members) and saved under `art/`; `docs/SCREENSHOTS.md` lists what each shows.
 - [ ] `[MVP]` `README.md` (English) covering MVP features: one-paragraph pitch, screenshots, live demo link, requirements table, install in 4 steps, contracts example, resolver examples (single + `many()`), rounding config, currency rules (agnostic lists are percent-only), authorization default + `authorizeUsing` example, eager-load base prices note, morph map advice, testing, changelog/license links. Roadmap section lists the `[v1.0]` features as "coming in v1.0".
 - [ ] `[MVP]` `CHANGELOG.md` (Keep a Changelog), `LICENSE.md` (MIT).

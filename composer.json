@@ -39,10 +39,22 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "BuildWithNam\\B2BPricing\\Tests\\": "tests/"
+            "BuildWithNam\\B2BPricing\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
         }
     },
     "scripts": {
+        "build": [
+            "@php vendor/bin/testbench workbench:create-sqlite-db --force --ansi",
+            "@php vendor/bin/testbench workbench:build --ansi",
+            "@php vendor/bin/testbench migrate:fresh --ansi"
+        ],
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@build",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
         "test": "vendor/bin/pest",
         "test-coverage": "vendor/bin/pest --coverage",
         "lint": "vendor/bin/pint --test",
