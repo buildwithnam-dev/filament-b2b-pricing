@@ -30,6 +30,7 @@ final class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(DemoLogin::class)
+            ->brandName('B2B Pricing Demo')
             ->colors([
                 'primary' => Color::Amber,
             ])

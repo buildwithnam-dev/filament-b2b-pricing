@@ -48,6 +48,7 @@
         "build": [
             "@php vendor/bin/testbench workbench:create-sqlite-db --force --ansi",
             "@php vendor/bin/testbench workbench:build --ansi",
+            "@php vendor/bin/testbench filament:assets --ansi",
             "@php vendor/bin/testbench migrate:fresh --ansi"
         ],
         "serve": [
