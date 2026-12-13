@@ -10,13 +10,13 @@ The demo runs the package from this repository with the workbench seed data. Fee
 
 ## Screenshots
 
-![Price lists with scope, currency, priority and active status](art/price-lists-index.png)
+![Price lists with scope, currency, priority and active status](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/price-lists-index.png)
 
-![Price list item with MOQ, case-pack step and quantity tiers](art/price-list-edit-tiers.png)
+![Price list item with MOQ, case-pack step and quantity tiers](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/price-list-edit-tiers.png)
 
-![Preview price modal with the resolution trace from explain()](art/preview-price-modal.png)
+![Preview price modal with the resolution trace from explain()](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/preview-price-modal.png)
 
-![Customer group with its members](art/customer-group-members.png)
+![Customer group with its members](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/customer-group-members.png)
 
 See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for what each screenshot shows.
 
