@@ -4,7 +4,9 @@ Model-agnostic B2B pricing for Laravel and Filament v5: customer groups, scoped 
 
 ## Live Demo
 
-TODO: Add live demo URL and demo credentials.
+**[b2b-pricing.buildwithnam.dev](https://b2b-pricing.buildwithnam.dev)**: sign in with `admin@demo.test` / `password` (pre-filled on the login page).
+
+The demo runs the package from this repository with the workbench seed data. Feel free to create, edit and delete; the data resets every hour.
 
 ## Screenshots
 
