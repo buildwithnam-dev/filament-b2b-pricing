@@ -122,8 +122,8 @@ Before writing: read `vendor/filament/filament` source for v5 class names/signat
 - [x] `[MVP]` Screenshots/GIF actually captured from the workbench (list page, price list edit with tiers, preview modal with `explain()`, customer group members) and saved under `art/`; `docs/SCREENSHOTS.md` lists what each shows.
 - [x] `[MVP]` `README.md` (English) covering MVP features: one-paragraph pitch, screenshots, live demo link, requirements table, install in 4 steps, contracts example, resolver examples (single + `many()`), rounding config, currency rules (agnostic lists are percent-only), authorization default + `authorizeUsing` example, eager-load base prices note, morph map advice, testing, changelog/license links. Roadmap section lists the `[v1.0]` features as "coming in v1.0".
 - [x] `[MVP]` `CHANGELOG.md` (Keep a Changelog), `LICENSE.md` (MIT).
-- [ ] `[MVP]` Public demo: deploy the workbench demo with seeded data, a demo login shown on the login page, write actions allowed but data reset on a schedule. Exact hosting is the maintainer's choice — ask before deploying anywhere.
-- [ ] `[MVP]` Tag `v0.1.0`.
+- [x] `[MVP]` Public demo: deploy the workbench demo with seeded data, a demo login shown on the login page, write actions allowed but data reset on a schedule. Exact hosting is the maintainer's choice — ask before deploying anywhere.
+- [x] `[MVP]` Tag `v0.1.0`.
 - [ ] `[v1.0]` README sections for the `[v1.0]` features: `lowest_price` and custom strategies, caching (`flushCache()` after mass updates), Filament host-integration snippets, `b2b-pricing:check`. Remove them from the roadmap.
 - [ ] `[v1.0]` `CONTRIBUTING.md` (short), `SECURITY.md`.
 - [ ] `[v1.0]` Submit to the Filament plugin directory.

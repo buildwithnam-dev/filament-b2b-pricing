@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Added
 
 - Model-agnostic `Priceable` and `B2BCustomer` contracts with `InteractsWithB2BPricing` and `HasB2BPricing` traits
@@ -17,3 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `B2BPrice` facade, immutable `PriceQuery`, constant-query-budget `many()` loader, `SpecificityStrategy`, `PriceResult`, and `explain()` trace
 - Filament v5 `B2BPricingPlugin`, `CustomerGroupResource` (with `MembersRelationManager`), `PriceListResource` (with `ItemsRelationManager`), `PreviewPriceAction`, and `EnumPresenter`
 - `b2b-pricing:install` Artisan command, `en` + `vi` translations, and Testbench workbench
+
+[Unreleased]: https://github.com/buildwithnam-dev/filament-b2b-pricing/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/buildwithnam-dev/filament-b2b-pricing/releases/tag/v0.1.0
