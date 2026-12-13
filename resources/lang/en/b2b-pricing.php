@@ -53,6 +53,8 @@ return [
         'item' => [
             'percent_out_of_range' => 'Percent off must be between 0 and 10000 basis points (0% to 100%).',
             'negative_value' => 'Amount value must be zero or greater.',
+            'invalid_amount' => 'Enter a valid amount with at most :decimals decimal places.',
+            'invalid_percent' => 'Enter a valid percentage with at most 2 decimal places (e.g. 15 or 12.50).',
             'min_qty' => 'Minimum quantity must be at least 1.',
             'qty_step' => 'Quantity step must be at least 1.',
             'currency_agnostic_bound_type' => 'Currency-agnostic price lists only allow percent-off adjustments.',

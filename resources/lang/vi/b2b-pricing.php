@@ -53,6 +53,8 @@ return [
         'item' => [
             'percent_out_of_range' => 'Phần trăm giảm phải từ 0 đến 10000 điểm cơ bản (0% đến 100%).',
             'negative_value' => 'Giá trị phải lớn hơn hoặc bằng 0.',
+            'invalid_amount' => 'Nhập số tiền hợp lệ với tối đa :decimals chữ số thập phân.',
+            'invalid_percent' => 'Nhập phần trăm hợp lệ với tối đa 2 chữ số thập phân (ví dụ 15 hoặc 12.50).',
             'min_qty' => 'Số lượng tối thiểu phải ít nhất là 1.',
             'qty_step' => 'Bước số lượng phải ít nhất là 1.',
             'currency_agnostic_bound_type' => 'Bảng giá không phân biệt tiền tệ chỉ cho phép giảm theo phần trăm.',

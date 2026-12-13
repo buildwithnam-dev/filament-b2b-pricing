@@ -121,3 +121,83 @@ it('shows tier validation errors and deleted label for orphaned priceables', fun
         ])
         ->assertHasTableActionErrors(['tiers.0.min_qty']);
 });
+
+it('rejects excess precision, malformed commas, and unparseable values on item and tier inputs', function (): void {
+    $gbpList = PriceList::create(['name' => 'UK', 'code' => 'UK-VAL', 'scope' => PriceListScope::All, 'currency' => 'GBP']);
+    $vndList = PriceList::create(['name' => 'VN', 'code' => 'VN-VAL', 'scope' => PriceListScope::All, 'currency' => 'VND']);
+    $product = Product::factory()->create(['name' => 'Olive Oil']);
+
+    // 9.999 on GBP (exponent 2)
+    Livewire::test(ItemsRelationManager::class, [
+        'ownerRecord' => $gbpList,
+        'pageClass' => EditPriceList::class,
+    ])
+        ->callTableAction(CreateAction::class, data: [
+            'priceable_type' => $product->getMorphClass(),
+            'priceable_id' => $product->id,
+            'adjustment_type' => AdjustmentType::Fixed->value,
+            'value' => '9.999',
+            'tiers' => [],
+        ])
+        ->assertHasTableActionErrors(['value']);
+
+    // 9,50 on GBP
+    Livewire::test(ItemsRelationManager::class, [
+        'ownerRecord' => $gbpList,
+        'pageClass' => EditPriceList::class,
+    ])
+        ->callTableAction(CreateAction::class, data: [
+            'priceable_type' => $product->getMorphClass(),
+            'priceable_id' => $product->id,
+            'adjustment_type' => AdjustmentType::Fixed->value,
+            'value' => '9,50',
+            'tiers' => [],
+        ])
+        ->assertHasTableActionErrors(['value']);
+
+    // 1e3 on GBP
+    Livewire::test(ItemsRelationManager::class, [
+        'ownerRecord' => $gbpList,
+        'pageClass' => EditPriceList::class,
+    ])
+        ->callTableAction(CreateAction::class, data: [
+            'priceable_type' => $product->getMorphClass(),
+            'priceable_id' => $product->id,
+            'adjustment_type' => AdjustmentType::Fixed->value,
+            'value' => '1e3',
+            'tiers' => [],
+        ])
+        ->assertHasTableActionErrors(['value']);
+
+    // 12.345% in a tier
+    Livewire::test(ItemsRelationManager::class, [
+        'ownerRecord' => $gbpList,
+        'pageClass' => EditPriceList::class,
+    ])
+        ->callTableAction(CreateAction::class, data: [
+            'priceable_type' => $product->getMorphClass(),
+            'priceable_id' => $product->id,
+            'adjustment_type' => AdjustmentType::Fixed->value,
+            'value' => '9.50',
+            'tiers' => [
+                ['min_qty' => 10, 'adjustment_type' => AdjustmentType::PercentOff->value, 'value' => '12.345'],
+            ],
+        ])
+        ->assertHasTableActionErrors(['tiers.0.value']);
+
+    // 95000.5 on VND (exponent 0)
+    Livewire::test(ItemsRelationManager::class, [
+        'ownerRecord' => $vndList,
+        'pageClass' => EditPriceList::class,
+    ])
+        ->callTableAction(CreateAction::class, data: [
+            'priceable_type' => $product->getMorphClass(),
+            'priceable_id' => $product->id,
+            'adjustment_type' => AdjustmentType::Fixed->value,
+            'value' => '95000.5',
+            'tiers' => [],
+        ])
+        ->assertHasTableActionErrors(['value']);
+
+    expect(PriceListItem::count())->toBe(0);
+});

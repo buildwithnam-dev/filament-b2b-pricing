@@ -11,6 +11,7 @@ use BuildWithNam\B2BPricing\Models\PriceList;
 use BuildWithNam\B2BPricing\Models\PriceListItem;
 use BuildWithNam\B2BPricing\Support\AmountParser;
 use BuildWithNam\B2BPricing\Support\MoneyFormatter;
+use Closure;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -164,9 +165,41 @@ class ItemsRelationManager extends RelationManager
         return TextInput::make('value')
             ->label(__('b2b-pricing::b2b-pricing.resources.price_list.items.value'))
             ->required()
-            ->numeric()
-            ->minValue(0)
-            ->maxValue(fn (Get $get): ?int => self::isPercent($get('adjustment_type')) ? 100 : null)
+            ->rule(function (Get $get) use ($exponent): Closure {
+                return function (string $attribute, mixed $value, Closure $fail) use ($get, $exponent): void {
+                    if ($value === null || $value === '') {
+                        return;
+                    }
+
+                    $raw = is_scalar($value) ? (string) $value : '';
+                    $isPercent = self::isPercent($get('adjustment_type'));
+                    $parsed = $isPercent
+                        ? AmountParser::percentToBasisPoints($raw)
+                        : AmountParser::toMinorUnits($raw, $exponent);
+
+                    if ($parsed === null) {
+                        $message = $isPercent
+                            ? __('b2b-pricing::b2b-pricing.validation.item.invalid_percent')
+                            : __('b2b-pricing::b2b-pricing.validation.item.invalid_amount', ['decimals' => $exponent]);
+
+                        $fail(is_string($message) ? $message : 'Invalid value.');
+
+                        return;
+                    }
+
+                    if ($parsed < 0) {
+                        $message = __('b2b-pricing::b2b-pricing.validation.item.negative_value');
+                        $fail(is_string($message) ? $message : 'Value must be zero or greater.');
+
+                        return;
+                    }
+
+                    if ($isPercent && $parsed > 10000) {
+                        $message = __('b2b-pricing::b2b-pricing.validation.item.percent_out_of_range');
+                        $fail(is_string($message) ? $message : 'Percent must be between 0 and 100.');
+                    }
+                };
+            })
             ->helperText(function (Get $get) use ($currency): string {
                 if (self::isPercent($get('adjustment_type'))) {
                     $text = __('b2b-pricing::b2b-pricing.resources.price_list.items.value_percent_helper');
