@@ -19,6 +19,7 @@ final class B2BPricingServiceProvider extends PackageServiceProvider
         $package
             ->name('b2b-pricing')
             ->hasConfigFile()
+            ->hasViews()
             ->hasTranslations()
             ->discoversMigrations();
     }
