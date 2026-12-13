@@ -7,6 +7,10 @@ namespace BuildWithNam\B2BPricing\Tests;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
 use BuildWithNam\B2BPricing\B2BPricingServiceProvider;
+use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Customer;
+use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Product;
+use BuildWithNam\B2BPricing\Tests\Fixtures\Models\User;
+use BuildWithNam\B2BPricing\Tests\Fixtures\Models\Variant;
 use BuildWithNam\B2BPricing\Tests\Fixtures\Providers\TestPanelProvider;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\FilamentServiceProvider;
@@ -47,6 +51,26 @@ abstract class TestCase extends Orchestra
 
     protected function defineEnvironment($app): void
     {
+        config()->set('auth.providers.users.model', User::class);
+        config()->set('b2b-pricing.customers', [
+            Customer::class => [
+                'label' => 'Customer',
+                'title_attribute' => 'name',
+                'search' => ['name', 'email'],
+            ],
+        ]);
+        config()->set('b2b-pricing.priceables', [
+            Product::class => [
+                'label' => 'Product',
+                'title_attribute' => 'name',
+                'search' => ['name', 'sku'],
+            ],
+            Variant::class => [
+                'label' => 'Variant',
+                'title_attribute' => 'name',
+                'search' => ['name', 'sku'],
+            ],
+        ]);
         config()->set('database.default', 'testing');
         config()->set('database.connections.testing', [
             'driver' => 'sqlite',
