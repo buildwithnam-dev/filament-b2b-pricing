@@ -181,4 +181,11 @@ return [
             'tier_label' => 'qty ≥ :min_qty',
         ],
     ],
+
+    'install' => [
+        'next_steps' => 'Next steps:',
+        'step_contracts' => '1. Implement Priceable (with InteractsWithB2BPricing) and B2BCustomer (with HasB2BPricing) on your models.',
+        'step_config' => '2. Register your customer and priceable models in config/b2b-pricing.php.',
+        'step_plugin' => '3. Register B2BPricingPlugin::make() in your Filament PanelProvider.',
+    ],
 ];

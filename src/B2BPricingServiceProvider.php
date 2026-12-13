@@ -9,6 +9,7 @@ use BuildWithNam\B2BPricing\Pricing\CandidateLoader;
 use BuildWithNam\B2BPricing\Pricing\PriceResolver;
 use BuildWithNam\B2BPricing\Pricing\Strategies\SpecificityStrategy;
 use InvalidArgumentException;
+use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -21,7 +22,20 @@ final class B2BPricingServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasViews()
             ->hasTranslations()
-            ->discoversMigrations();
+            ->discoversMigrations()
+            ->hasInstallCommand(function (InstallCommand $command): void {
+                $command
+                    ->publishConfigFile()
+                    ->publishMigrations()
+                    ->askToRunMigrations()
+                    ->endWith(function (InstallCommand $command): void {
+                        $command->newLine();
+                        $command->info(self::trans('b2b-pricing::b2b-pricing.install.next_steps'));
+                        $command->line(self::trans('b2b-pricing::b2b-pricing.install.step_contracts'));
+                        $command->line(self::trans('b2b-pricing::b2b-pricing.install.step_config'));
+                        $command->line(self::trans('b2b-pricing::b2b-pricing.install.step_plugin'));
+                    });
+            });
     }
 
     public function packageRegistered(): void
@@ -38,5 +52,12 @@ final class B2BPricingServiceProvider extends PackageServiceProvider
 
         $this->app->singleton(CandidateLoader::class);
         $this->app->bind(PriceResolver::class);
+    }
+
+    private static function trans(string $key): string
+    {
+        $value = __($key);
+
+        return is_string($value) ? $value : $key;
     }
 }

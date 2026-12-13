@@ -107,7 +107,7 @@ Before writing: read `vendor/filament/filament` source for v5 class names/signat
 
 ## Phase 5 — Commands & DX
 
-- [ ] `[MVP]` `b2b-pricing:install` [SPEC 9].
+- [x] `[MVP]` `b2b-pricing:install` [SPEC 9].
 - [ ] `[v1.0]` `b2b-pricing:check` incl. orphan report [SPEC 9, 4.2].
 - [ ] `[v1.0]` Boot-time config validation in debug/testing [SPEC 4.3].
 

@@ -181,4 +181,11 @@ return [
             'tier_label' => 'SL ≥ :min_qty',
         ],
     ],
+
+    'install' => [
+        'next_steps' => 'Các bước tiếp theo:',
+        'step_contracts' => '1. Triển khai Priceable (kèm InteractsWithB2BPricing) và B2BCustomer (kèm HasB2BPricing) trên model của bạn.',
+        'step_config' => '2. Khai báo model khách hàng và sản phẩm trong config/b2b-pricing.php.',
+        'step_plugin' => '3. Đăng ký B2BPricingPlugin::make() trong Filament PanelProvider của bạn.',
+    ],
 ];
