@@ -18,25 +18,30 @@ final class AmountParser
             return null;
         }
 
-        $normalized = str_replace([',', ' '], '', $raw);
-
-        if (preg_match('/^(-?)(\d+)(?:\.(\d+))?$/', $normalized, $matches) !== 1) {
+        if (preg_match('/^(-?)(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d+))?$/', $raw, $matches) !== 1) {
             return null;
         }
 
         $sign = $matches[1];
-        $whole = $matches[2];
+        $whole = str_replace(',', '', $matches[2]);
         $fraction = $matches[3] ?? '';
 
         if ($exponent <= 0) {
+            if ($fraction !== '') {
+                return null;
+            }
+
             $int = (int) $whole;
 
             return $sign === '-' ? -$int : $int;
         }
 
+        if (strlen($fraction) > $exponent) {
+            return null;
+        }
+
         $fractionPadded = str_pad($fraction, $exponent, '0', STR_PAD_RIGHT);
-        $fractionDigits = substr($fractionPadded, 0, $exponent);
-        $int = (int) ($whole.$fractionDigits);
+        $int = (int) ($whole.$fractionPadded);
 
         return $sign === '-' ? -$int : $int;
     }
