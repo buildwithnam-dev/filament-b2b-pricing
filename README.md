@@ -8,10 +8,15 @@ TODO: Add live demo URL and demo credentials.
 
 ## Screenshots
 
-- [Price lists](art/price-lists-index.png)
-- [Price list item tiers](art/price-list-edit-tiers.png)
-- [Preview price modal](art/preview-price-modal.png)
-- [Customer group members](art/customer-group-members.png)
+![Price lists with scope, currency, priority and active status](art/price-lists-index.png)
+
+![Price list item with MOQ, case-pack step and quantity tiers](art/price-list-edit-tiers.png)
+
+![Preview price modal with the resolution trace from explain()](art/preview-price-modal.png)
+
+![Customer group with its members](art/customer-group-members.png)
+
+See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for what each screenshot shows.
 
 ## Requirements
 
