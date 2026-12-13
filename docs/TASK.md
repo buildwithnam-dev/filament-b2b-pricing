@@ -90,10 +90,10 @@ The SPEC describes the full v1.0. During the MVP pass, behaviour of features not
 
 Before writing: read `vendor/filament/filament` source for v5 class names/signatures [SPEC 7.6].
 
-- [ ] `[MVP]` `B2BPricingPlugin` with fluent options + authorization hook [SPEC 7.1].
+- [x] `[MVP]` `B2BPricingPlugin` with fluent options + authorization hook [SPEC 7.1].
 - [ ] `[MVP]` `CustomerGroupResource` + Members relation manager [SPEC 7.2].
 - [ ] `[MVP]` `PriceListResource` (table, filters, form with live scope switching) [SPEC 7.3].
-- [ ] `[MVP]` `Filament\Support\EnumPresenter` (labels/colors for enums, since enums don't implement Filament interfaces) [SPEC 5.6].
+- [x] `[MVP]` `Filament\Support\EnumPresenter` (labels/colors for enums, since enums don't implement Filament interfaces) [SPEC 5.6].
 - [ ] `[MVP]` Items relation manager incl. money/percent input conversion (string parsing, list currency exponent), currency-bound types hidden on agnostic lists, "(deleted)" label for orphans, and tiers repeater with validation [SPEC 3, 7.3].
 - [ ] `[MVP]` `PreviewPriceAction` reusable action + modal result view [SPEC 7.4].
 - [ ] `[MVP]` All strings translated (en + vi) [SPEC 10].
