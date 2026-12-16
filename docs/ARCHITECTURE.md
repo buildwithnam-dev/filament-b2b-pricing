@@ -1,15 +1,17 @@
-# Filament B2B Pricing — Specification (v1.0)
+# Filament B2B Pricing — Architecture
 
-> Package: `buildwithnam/filament-b2b-pricing` (Packagist vendor `buildwithnam` — confirm it is free on Packagist before the first tag)
-> Repository: `github.com/buildwithnam-dev/filament-b2b-pricing` (the GitHub account name differs from the Composer vendor on purpose)
-> Homepage: `https://buildwithnam.dev`
+How the package is built and why: the data model, the price resolution algorithm, and the Filament integration. Read this if you want to extend the package, write a custom resolution strategy, or understand exactly how a price is calculated.
+
+> Package: `buildwithnam/filament-b2b-pricing`
+> Repository: `github.com/buildwithnam-dev/filament-b2b-pricing`
 > Namespace: `BuildWithNam\B2BPricing`
 > License: MIT
-> Status: draft for implementation
+
+Sections or features marked **(planned, v1.0)** are on the [roadmap](../README.md#roadmap-coming-in-v10) and are not part of the current release.
 
 ---
 
-## 1. Purpose
+## 1. Overview
 
 A Laravel + Filament v5 plugin that adds **B2B pricing** to any existing app:
 
@@ -23,7 +25,7 @@ A Laravel + Filament v5 plugin that adds **B2B pricing** to any existing app:
 
 **Model-agnostic.** The package never owns the product or customer tables. Any Eloquent model that implements a small contract can be priced, and any Eloquent model can be a customer. Works with a hand-rolled app, Lunar, or anything else.
 
-### Non-goals for v1 (Pro / later)
+### Out of scope (v1)
 
 - Cart, checkout, orders, invoices
 - CSV/Excel import-export of price lists
@@ -47,7 +49,7 @@ A Laravel + Filament v5 plugin that adds **B2B pricing** to any existing app:
 
 Runtime dependencies: `filament/filament` and `spatie/laravel-package-tools`. Nothing else.
 
-Domain code (`src/Pricing`, `src/Models`, `src/Enums`, `src/Contracts`, `src/Concerns`, `src/Support`) must not import anything from `Filament\`, directly or through interfaces it implements. Filament stays a Composer requirement of the package, but all Filament code lives under `src/Filament` so the domain layer could be extracted into a standalone package later without changes.
+Domain code (`src/Pricing`, `src/Models`, `src/Enums`, `src/Contracts`, `src/Concerns`, `src/Support`) does not import anything from `Filament\`, directly or through interfaces it implements. Filament stays a Composer requirement of the package, but all Filament code lives under `src/Filament` so the domain layer could be extracted into a standalone package later without changes.
 Dev: `orchestra/testbench`, `pestphp/pest`, `pestphp/pest-plugin-laravel`, `pestphp/pest-plugin-livewire`, `larastan/larastan`, `laravel/pint`.
 
 ---
@@ -57,7 +59,7 @@ Dev: `orchestra/testbench`, `pestphp/pest`, `pestphp/pest-plugin-laravel`, `pest
 - **All amounts are integers in minor units** (cents/pence/đồng). No floats anywhere in pricing math.
 - Percentages are stored as **basis points** (integer): `1250` = 12.50%.
 - Rounding of percentage results uses `config('b2b-pricing.rounding')`: `half_up` (default), `half_even`, `up`, `down`. Rounding applies to the **resulting unit price** (conceptually `round(base * (10000 - value) / 10000, mode)`), so `up` always rounds the unit price up and `down` always rounds it down.
-  - Implementation must stay in integers: compute `numerator = base * (10000 - value)`, then `intdiv(numerator, 10000)` and the remainder, and apply the mode to the remainder. PHP's `round()` returns a float and must not be used.
+  - The implementation stays in integers: compute `numerator = base * (10000 - value)`, then `intdiv(numerator, 10000)` and the remainder, and apply the mode to the remainder. PHP's `round()` returns a float and is never used.
 - Amounts entered by humans (Filament inputs) are parsed **as strings** into minor units using the exponent of the relevant currency (see 6.5). Never via `(float)` or `floatval`.
 - A resolved unit price is **never negative** (clamped to 0).
 - Currency is an ISO-4217 code string (`'GBP'`, `'USD'`, `'VND'`), normalized to uppercase on save and in `PriceQuery`, or `null` meaning "any / currency-agnostic".
@@ -251,7 +253,7 @@ $result = B2BPrice::for($customer)      // Model|null (null = guest)
     ->currency('GBP')                   // default config('b2b-pricing.default_currency')
     ->get();                            // PriceResult
 
-// Bulk — must not N+1 (see 6.4)
+// Bulk — avoids N+1 (see 6.4)
 $results = B2BPrice::for($customer)
     ->currency('GBP')
     ->many([
@@ -278,7 +280,7 @@ Input: `customer` (nullable), `priceable`, `qty` (int ≥ 1, else `InvalidArgume
    - and has an item for this priceable
 4. Choose the winning list using the configured **strategy** (`config('b2b-pricing.strategy')`):
    - `specificity` (default): order by `scope.rank()` desc, then currency-specific before currency-agnostic (a `GBP` list beats a `null` list of the same scope), then `priority` desc, then `id` desc. First wins.
-   - `lowest_price`: compute the final unit price for every candidate (steps 5–6) and the quantity violations for every candidate (step 8). Candidates with **no** violations are preferred; among those, the lowest unit price wins. Only if every candidate has violations is the lowest price picked from all of them. Ties are broken by the `specificity` order.
+   - `lowest_price` (planned, v1.0): compute the final unit price for every candidate (steps 5–6) and the quantity violations for every candidate (step 8). Candidates with **no** violations are preferred; among those, the lowest unit price wins. Only if every candidate has violations is the lowest price picked from all of them. Ties are broken by the `specificity` order.
      Strategies implement `Contracts\ResolutionStrategy` (`select(list<Candidate> $candidates, int $basePrice, int $quantity, RoundingMode $rounding): ?Candidate`, where each `Pricing\Candidate` pairs a `PriceList` with its matching `PriceListItem` and loaded `tiers`) and can be swapped by binding a custom class.
 5. Within the winning item, pick the tier with the **largest `min_qty` ≤ qty**. If none, use the item's own adjustment.
 6. `unit = max(0, adjustment.apply(base, value, rounding))`.
@@ -322,22 +324,22 @@ final readonly class PriceResult
 }
 ```
 
-### 6.4 Performance
+### 6.4 Performance and caching
 
-- `many()` must run a number of queries that **does not depend on the number of input rows**. Expected budget:
+- `many()` runs a number of queries that **does not depend on the number of input rows**. Expected budget:
   - group membership: 1
   - default group: at most 1 (memoized per builder; skipped when membership found)
   - candidate list headers: 1
   - items: 1 per distinct priceable type (`whereIn` on that type's keys)
   - tiers: 1
     The test asserts the exact count for 2 vs 50 rows across two priceable types, and that the count is identical for both.
-- Calls to the host's `getB2BBasePrice()` are outside the package's control; the README must warn that a base price read from a relation can itself cause N+1 and should be eager loaded by the host.
+- Calls to the host's `getB2BBasePrice()` are outside the package's control; be aware that a base price read from a relation can itself cause N+1 and should be eager loaded by the host.
 - Per-instance memo of customer group within a builder.
 - Optional cache (`config('b2b-pricing.cache.enabled')`, default `false`). Version-key approach (no cache tags required, so it works on the file/database drivers).
   - **What is cached:** only candidate list _headers_ (id, scope, target, currency, priority, `starts_at`, `ends_at`, `is_active`) — never items or tiers, so cache entries stay small even for lists with many thousands of items. Items and tiers are still queried per call (within the query budget above).
   - **Keys:** shared entries for `all` + `group` lists per `(group, currency)`, plus a separate entry for `customer` lists per `(customer type, customer id, currency)`. Customers with no customer-scoped lists therefore cost one small entry each.
   - `starts_at`/`ends_at` are filtered in PHP against `$at`, so time-window transitions never go stale.
-  - Invalidation: model observers on PriceList / Item / Tier / Member / Group save, delete and restore bump the version key. Query-builder mass updates and deletes do **not** fire observers; the README must say so and point to `B2BPrice::flushCache()` (public method that bumps the version key).
+  - Caching (planned, v1.0). Invalidation: model observers on PriceList / Item / Tier / Member / Group save, delete and restore bump the version key. Query-builder mass updates and deletes do **not** fire observers; note that this is not covered, and call `B2BPrice::flushCache()` (public method that bumps the version key).
 
 ### 6.5 `explain()` output
 
@@ -374,7 +376,7 @@ $panel->plugin(
 );
 ```
 
-Resources respect Laravel policies if the host registers them; otherwise `authorizeUsing` callback; otherwise allowed. Because "allowed" means every user who can reach the panel can change prices, the README must state this default explicitly and show an `authorizeUsing` example.
+Resources respect Laravel policies if the host registers them; otherwise `authorizeUsing` callback; otherwise allowed. Because "allowed" means every user who can reach the panel can change prices, restrict access in production with `authorizeUsing` (see the README).
 
 ### 7.2 CustomerGroupResource
 
@@ -394,24 +396,19 @@ Resources respect Laravel policies if the host registers them; otherwise `author
 - RelationManager **Items**:
   - Columns: priceable label (or "(deleted)" for an orphaned morph), type label, adjustment (formatted, e.g. "Fixed £9.50", "15.00% off", "£2.00 off"), MOQ, step, tiers count.
   - Form: priceable (MorphToSelect over registered priceables, searchable), adjustment_type (live; `fixed`/`amount_off` not offered when the list's currency is `null`), value input that adapts: money input in major units for fixed/amount_off, converted to minor units using **the list currency's exponent** (`9.50` GBP → `950`, `95000` VND → `95000`), percent input 0–100 with 2 decimals for percent_off (`15` → `1500`). Both are parsed as strings, never through floats (see 3). Then min_qty, qty_step, **tiers repeater** (relationship) with min_qty / adjustment_type / value, ordered by min_qty, validation: unique min_qty, min_qty ≥ 2, ascending.
-  - Bulk action: delete. Header action: "Add many products" (multi-select priceables + one adjustment applied to all). Priceables that already have an item in this list are **skipped, not overwritten**; the success notification reports how many were added and how many skipped.
-- Record actions: Duplicate price list (copies items + tiers, new code `-COPY` or `-COPY-2`, `-COPY-3`… if taken, truncating the original part so the result fits 60 chars, inactive).
+  - Bulk action: delete. Header action (planned, v1.0): "Add many products" (multi-select priceables + one adjustment applied to all). Priceables that already have an item in this list are **skipped, not overwritten**; the success notification reports how many were added and how many skipped.
+- Record actions (planned, v1.0): Duplicate price list (copies items + tiers, new code `-COPY` or `-COPY-2`, `-COPY-3`… if taken, truncating the original part so the result fits 60 chars, inactive).
 - Header action on list page: **Preview price** (7.4).
 
 ### 7.4 Preview Price action
 
 Modal form: customer (optional), priceable, quantity (default 1), date/time (default now), currency. Submit → shows result in the modal: unit price, line total, source, list, tier, violations, and the `explain()` lines. Reusable class `Filament\Actions\PreviewPriceAction` so hosts can put it on their own Product/Customer resources (pre-filling the record).
 
-### 7.5 Pieces for the host's own resources
+### 7.5 Pieces for the host's own resources (planned, v1.0)
 
 - `Filament\Forms\CustomerGroupSelect::make()` — drop into the host's Customer form; saves membership via `afterStateUpdated`/`saveRelationshipsUsing`.
 - `Filament\RelationManagers\CustomerPriceListsRelationManager` — attach to the host's Customer resource to manage customer-scoped lists.
 - `Filament\RelationManagers\PriceableItemsRelationManager` — attach to the host's Product resource to see/edit every list that prices this product.
-
-### 7.6 Filament v5 notes for the implementer
-
-- Use the v4/v5 **Schemas** API (`form(Schema $schema): Schema`, components under `Filament\Schemas\Components\*` for layout and `Filament\Forms\Components\*` for fields; actions under `Filament\Actions\*`). Do **not** use v3 signatures (`form(Form $form)`, `Filament\Tables\Actions\*`).
-- Before writing any Filament class, check the installed version's source in `vendor/filament/` to confirm class names and method signatures.
 
 ---
 
@@ -459,12 +456,12 @@ composer require buildwithnam/filament-b2b-pricing
 php artisan b2b-pricing:install   # publishes config + migrations, asks to run migrate
 ```
 
-Then: implement contracts on models, register them in config, add plugin to panel. README must show this in < 2 minutes of reading.
+Then: implement contracts on models, register them in config, add plugin to panel.
 
 Artisan commands:
 
 - `b2b-pricing:install`
-- `b2b-pricing:check` — validates config (registered models implement contracts, morph map present, at most one default group), reports orphaned memberships / customer-scoped lists / items whose morph target no longer exists, and prints a table of results. Exit code non-zero on errors; orphans are warnings only.
+- `b2b-pricing:check` (planned, v1.0) — validates config (registered models implement contracts, morph map present, at most one default group), reports orphaned memberships / customer-scoped lists / items whose morph target no longer exists, and prints a table of results. Exit code non-zero on errors; orphans are warnings only.
 
 ---
 
@@ -474,14 +471,14 @@ Artisan commands:
 
 ---
 
-## 11. Edge cases that must have tests
+## 11. Behaviours covered by the test suite
 
 1. No price lists at all → base price, source Base.
 2. Customer null (guest) with and without default group.
 3. Customer with no membership falls back to default group.
 4. Customer-scope list beats group list even when group list has higher priority (specificity).
 5. Same scope → higher priority wins; same priority → newer id wins.
-6. `lowest_price` strategy picks cheapest across scopes; tie → specificity order.
+6. `lowest_price` strategy picks cheapest across scopes; tie → specificity order. (planned)
 7. Inactive, soft-deleted, not-yet-started, expired lists are ignored. `ends_at` is exclusive, `starts_at` inclusive.
 8. Currency: list with null currency matches any; list with `GBP` ignored when requesting `USD`.
 9. Tier selection: qty exactly on boundary, between tiers, above highest tier, below first tier.
@@ -491,7 +488,7 @@ Artisan commands:
 13. qty < 1 throws.
 14. `many()` query count is constant for 2 vs 50 rows across two priceable types.
 15. Priceable with base price 0.
-16. Cache enabled: editing a tier invalidates cached result.
+16. Cache enabled: editing a tier invalidates cached result. (planned)
 17. Model validation: wrong scope/target combos rejected; ends_at before starts_at rejected.
 18. Setting a group as default un-sets the previous default.
 19. Deleting a customer group with price lists (including soft-deleted ones) is blocked.
@@ -499,17 +496,17 @@ Artisan commands:
 21. Request with currency `null` only matches currency-agnostic lists.
 22. Same scope: a currency-specific list beats a currency-agnostic one even with lower priority.
 23. Customer-scope list for `Customer#1` does not match another morph type with id 1.
-24. `lowest_price` prefers an orderable candidate over a cheaper one with quantity violations.
+24. `lowest_price` prefers an orderable candidate over a cheaper one with quantity violations. (planned)
 25. Soft-deleted list frees its code for reuse; restore strips the suffix when possible and keeps it when the code is taken.
 26. `many()` preserves input order, including duplicated priceables with different quantities.
 27. Money formatting for exponent 0 (VND) and 2 (GBP), and for `null` currency.
-28. Custom strategy class from config is resolved and used.
+28. Custom strategy class from config is resolved and used. (planned)
 29. Deleting a customer / priceable through the traits removes its membership, customer lists, or items.
 30. `discountPercentBp()` is 0 when a `fixed` price is above base.
 
 ---
 
-## 12. Quality bar
+## 12. Quality
 
 - `declare(strict_types=1);` in every PHP file.
 - Larastan level 8 clean (baseline not allowed for package code).

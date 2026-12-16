@@ -1,6 +1,18 @@
 # Filament B2B Pricing
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](https://packagist.org/packages/buildwithnam/filament-b2b-pricing)
+[![Tests](https://img.shields.io/github/actions/workflow/status/buildwithnam-dev/filament-b2b-pricing/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/buildwithnam-dev/filament-b2b-pricing/actions/workflows/tests.yml)
+[![Total Downloads](https://img.shields.io/packagist/dt/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](https://packagist.org/packages/buildwithnam/filament-b2b-pricing)
+[![License](https://img.shields.io/packagist/l/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](LICENSE.md)
+
 Model-agnostic B2B pricing for Laravel and Filament v5: customer groups, scoped price lists, quantity tier pricing, minimum order quantities (MOQ) and case-pack steps, and a deterministic resolver that explains every calculated price without touching your host product or customer tables.
+
+## Why this package?
+
+- **No vendor lock-in.** Your product and customer tables stay yours. Implement two small contracts on the models you already have; the package never owns or migrates them.
+- **Cheaper and more flexible than a hosted B2B platform.** Shopify B2B is tied to Shopify's catalog and plan pricing. This runs inside your own Laravel app, with your data, at no per-month cost.
+- **Faster and safer than building it yourself.** Customer groups, price lists, quantity tiers, MOQ, case-pack steps, currency rules and rounding are already solved, tested and integer-only (no float bugs in money).
+- **Every price is explainable.** Support and sales can open the Preview Price modal and see exactly why a customer pays what they pay.
 
 ## Live Demo
 
@@ -14,11 +26,12 @@ The demo runs the package from this repository with the workbench seed data. Fee
 
 ![Price list item with MOQ, case-pack step and quantity tiers](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/price-list-edit-tiers.png)
 
+<!-- TODO: replace with art/preview-price.gif once recorded -->
 ![Preview price modal with the resolution trace from explain()](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/preview-price-modal.png)
 
 ![Customer group with its members](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/customer-group-members.png)
 
-See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for what each screenshot shows.
+See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for what each screenshot shows, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how prices are resolved.
 
 ## Requirements
 
@@ -226,3 +239,7 @@ composer serve     # Boot seeded Testbench Filament workbench
 
 - See [CHANGELOG.md](CHANGELOG.md) for release history.
 - Released under the MIT License. See [LICENSE.md](LICENSE.md).
+
+---
+
+Need custom B2B / wholesale development? [Get in touch](https://buildwithnam.dev).
