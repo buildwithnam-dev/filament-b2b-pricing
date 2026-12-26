@@ -3,7 +3,7 @@
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](https://packagist.org/packages/buildwithnam/filament-b2b-pricing)
 [![Tests](https://img.shields.io/github/actions/workflow/status/buildwithnam-dev/filament-b2b-pricing/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/buildwithnam-dev/filament-b2b-pricing/actions/workflows/tests.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](https://packagist.org/packages/buildwithnam/filament-b2b-pricing)
-[![License](https://img.shields.io/packagist/l/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](LICENSE.md)
+[![License](https://img.shields.io/packagist/l/buildwithnam/filament-b2b-pricing.svg?style=flat-square)](https://github.com/buildwithnam-dev/filament-b2b-pricing/blob/main/LICENSE.md)
 
 Model-agnostic B2B pricing for Laravel and Filament v5: customer groups, scoped price lists, quantity tier pricing, minimum order quantities (MOQ) and case-pack steps, and a deterministic resolver that explains every calculated price without touching your host product or customer tables.
 
@@ -30,7 +30,7 @@ The demo runs the package from this repository with the workbench seed data. Fee
 
 ![Customer group with its members](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/customer-group-members.png)
 
-See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for what each screenshot shows, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how prices are resolved.
+See [docs/SCREENSHOTS.md](https://github.com/buildwithnam-dev/filament-b2b-pricing/blob/main/docs/SCREENSHOTS.md) for what each screenshot shows, and [docs/ARCHITECTURE.md](https://github.com/buildwithnam-dev/filament-b2b-pricing/blob/main/docs/ARCHITECTURE.md) for how prices are resolved.
 
 ## Requirements
 
@@ -236,8 +236,8 @@ composer serve     # Boot seeded Testbench Filament workbench
 
 ## Changelog & License
 
-- See [CHANGELOG.md](CHANGELOG.md) for release history.
-- Released under the MIT License. See [LICENSE.md](LICENSE.md).
+- See [CHANGELOG.md](https://github.com/buildwithnam-dev/filament-b2b-pricing/blob/main/CHANGELOG.md) for release history.
+- Released under the MIT License. See [LICENSE.md](https://github.com/buildwithnam-dev/filament-b2b-pricing/blob/main/LICENSE.md).
 
 ---
 
