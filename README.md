@@ -26,8 +26,7 @@ The demo runs the package from this repository with the workbench seed data. Fee
 
 ![Price list item with MOQ, case-pack step and quantity tiers](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/price-list-edit-tiers.png)
 
-<!-- TODO: replace with art/preview-price.gif once recorded -->
-![Preview price modal with the resolution trace from explain()](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/preview-price-modal.png)
+![Preview price modal: pick a customer, product and quantity, then see the price and how it was resolved](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/preview-price.gif)
 
 ![Customer group with its members](https://raw.githubusercontent.com/buildwithnam-dev/filament-b2b-pricing/main/art/customer-group-members.png)
 
